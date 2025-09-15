@@ -1,0 +1,37 @@
+# server can send mails through Gmail
+# INSTALLATION
+sudo dnf install postfix cyrus-sasl cyrus-sasl-plain s-nail -y
+# starting service 
+sudo systemctl enable --now postfix
+# confiquraion 
+sudo cp /etc/postfix/main.cf /etc/postfix/main.cf.backup
+# add this lines......
+   # Outgoing mail via Gmail
+relayhost = [smtp.gmail.com]:587
+
+# Enable SASL authentication
+smtp_sasl_auth_enable = yes
+smtp_sasl_password_maps = hash:/etc/postfix/sasl_passwd
+smtp_sasl_security_options = noanonymous
+smtp_sasl_tls_security_options = noanonymous
+
+# Enable TLS encryption
+smtp_use_tls = yes
+smtp_tls_security_level = encrypt
+smtp_tls_CAfile = /etc/ssl/certs/ca-bundle.crt
+ # add gmail credentials 
+# go your gmail on manage accounts go to app passwords create new NAME :REDHAT AND GENRATE THE PASSWORD
+# add your passwd
+sudo nano /etc/postfix/sasl_passwd 
+[smtp.gmail.com]:587    yourgmail@gmail.com:your_app_password
+# Secure Crednatials
+postmap /etc/postfix/sasl_passwd
+chmod 600 /etc/postfix/sasl_passwd /etc/postfix/sasl_passwd.db
+chown root:root /etc/postfix/sasl_passwd /etc/postfix/sasl_passwd.db
+# START Service
+sudo systemctl restart postfix
+
+
+
+
+ 
