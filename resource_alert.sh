@@ -28,7 +28,7 @@ MESSAGE="[$DATE] Host: $HOST | CPU: ${CPU}% | RAM: ${RAM}% | DISK: ${DISK}%"
 if [[ "$CPU" -ge "$CPU_LIMIT" || "$RAM" -ge "$RAM_LIMIT" || "$DISK" -ge "$DISK_LIMIT" ]]; then
   echo "$MESSAGE - ALERT" | tee -a "$LOGFILE" | mail -s "ALERT on $HOST - resource usage" "$TO"
 else
-  echo "$MESSAGE - OK" >> "$LOGFILE"
+  echo "$MESSAGE - OK" >> "$LOGFILE" | mail -s "ALERT on $HOST - resource _all_good" "$TO"
 fi
 
 # after 
